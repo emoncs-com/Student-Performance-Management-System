@@ -1,0 +1,65 @@
+﻿@model List<StudentPerformanceManagementSystem.Models.Section>
+
+@{
+    ViewBag.Title = "Sections";
+}
+
+
+<h2>Sections</h2>
+
+
+<a href="/Section/Create">
+    Add New Section
+</a>
+
+
+<br />
+<br />
+
+
+<table border="1">
+
+    <tr>
+
+        <th>
+            Section Name
+        </th>
+
+        <th>
+            Subject Id
+        </th>
+
+        <th>
+            Action
+        </th>
+
+    </tr>
+
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>
+                @item.SectionName
+            </td>
+
+
+            <td>
+                @item.SubjectId
+            </td>
+
+
+            <td>
+
+                <a href="/Section/Delete/@item.SectionId">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+    }
+
+
+</table>

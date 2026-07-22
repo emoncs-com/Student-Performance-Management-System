@@ -1,0 +1,53 @@
+﻿@model StudentPerformanceManagementSystem.Models.Section
+
+
+<h2>Add Section</h2>
+
+
+@using (Html.BeginForm())
+{
+
+    <div>
+
+        <label>
+            Section Name
+        </label>
+
+        <br />
+
+        @Html.TextBoxFor(x => x.SectionName)
+
+    </div>
+
+
+    <br />
+
+
+    <div>
+
+        <label>
+            Subject
+        </label>
+
+        <br />
+
+
+        @Html.DropDownListFor(
+        x => x.SubjectId,
+        new SelectList(ViewBag.Subjects, "SubjectId", "SubjectName"),
+        "Select Subject"
+        )
+
+
+    </div>
+
+
+    <br />
+
+
+    <button type="submit">
+        Save
+    </button>
+
+
+}

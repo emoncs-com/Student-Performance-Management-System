@@ -1,0 +1,76 @@
+﻿@model List<StudentPerformanceManagementSystem.Models.CourseAssignment>
+
+@{
+    ViewBag.Title = "Course Assignments";
+}
+
+
+<h2>Course Assignments</h2>
+
+
+<a href="/CourseAssignment/Create">
+    Create New Assignment
+</a>
+
+
+<br />
+<br />
+
+
+<table border="1">
+
+    <tr>
+
+        <th>
+            Subject ID
+        </th>
+
+        <th>
+            Section ID
+        </th>
+
+        <th>
+            Teacher ID
+        </th>
+
+        <th>
+            Action
+        </th>
+
+    </tr>
+
+
+    @foreach (var item in Model)
+    {
+
+        <tr>
+
+            <td>
+                @item.SubjectId
+            </td>
+
+
+            <td>
+                @item.SectionId
+            </td>
+
+
+            <td>
+                @item.TeacherId
+            </td>
+
+
+            <td>
+
+                <a href="/CourseAssignment/Delete/@item.AssignmentId">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+    }
+
+
+</table>

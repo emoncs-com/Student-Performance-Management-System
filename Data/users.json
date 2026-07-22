@@ -1,0 +1,23 @@
+[
+  {
+    "UserId": 1,
+    "ReferenceId": 0,
+    "Username": "admin",
+    "Password": "123",
+    "Role": "Admin"
+  },
+  {
+    "UserId": 2,
+    "ReferenceId": 1,
+    "Username": "teacher1",
+    "Password": "123",
+    "Role": "Teacher"
+  },
+  {
+    "UserId": 3,
+    "ReferenceId": 1,
+    "Username": "student1",
+    "Password": "123",
+    "Role": "Student"
+  }
+]

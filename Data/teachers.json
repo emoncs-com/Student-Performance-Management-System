@@ -1,0 +1,8 @@
+[
+  {
+    "TeacherId": 1,
+    "TeacherName": "Mr. Karim",
+    "TeacherEmail": "karim@example.com",
+    "Department": "CSE"
+  }
+]

@@ -1,0 +1,46 @@
+﻿@model StudentPerformanceManagementSystem.Models.Subject
+
+
+<h2>Add Subject</h2>
+
+
+@using (Html.BeginForm())
+{
+
+    <div>
+
+        <label>
+            Subject Code
+        </label>
+
+        <br />
+
+        @Html.TextBoxFor(x => x.SubjectCode)
+
+    </div>
+
+
+    <br />
+
+
+    <div>
+
+        <label>
+            Subject Name
+        </label>
+
+        <br />
+
+        @Html.TextBoxFor(x => x.SubjectName)
+
+    </div>
+
+
+    <br />
+
+
+    <button type="submit">
+        Save
+    </button>
+
+}

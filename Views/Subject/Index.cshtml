@@ -1,0 +1,52 @@
+﻿@model List<StudentPerformanceManagementSystem.Models.Subject>
+
+@{
+    ViewBag.Title = "Subjects";
+}
+
+
+<h2>Subjects</h2>
+
+
+<a href="/Subject/Create">
+    Add New Subject
+</a>
+
+
+<br />
+<br />
+
+
+<table border="1">
+
+    <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Action</th>
+    </tr>
+
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>
+                @item.SubjectCode
+            </td>
+
+            <td>
+                @item.SubjectName
+            </td>
+
+
+            <td>
+                <a href="/Subject/Delete/@item.SubjectId">
+                    Delete
+                </a>
+            </td>
+
+        </tr>
+    }
+
+
+</table>

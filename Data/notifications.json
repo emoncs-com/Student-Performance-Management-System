@@ -1,0 +1,10 @@
+[
+  {
+    "NotificationId": 1,
+    "StudentId": 1,
+    "Title": "Welcome",
+    "Message": "Welcome to the Student Performance Management System.",
+    "CreatedAt": "2026-07-01T09:00:00",
+    "IsRead": true
+  }
+]

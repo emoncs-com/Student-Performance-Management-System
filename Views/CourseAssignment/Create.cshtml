@@ -1,0 +1,94 @@
+﻿@model StudentPerformanceManagementSystem.Models.CourseAssignment
+
+
+<h2>Create Course Assignment</h2>
+
+
+@using (Html.BeginForm())
+{
+
+
+    <div>
+
+        <label>
+            Subject
+        </label>
+
+        <br />
+
+
+        @Html.DropDownListFor(
+        x => x.SubjectId,
+        new SelectList(
+        ViewBag.Subjects,
+        "SubjectId",
+        "SubjectName"
+        ),
+        "Select Subject"
+        )
+
+
+    </div>
+
+
+    <br />
+
+
+    <div>
+
+        <label>
+            Section
+        </label>
+
+        <br />
+
+
+        @Html.DropDownListFor(
+        x => x.SectionId,
+        new SelectList(
+        ViewBag.Sections,
+        "SectionId",
+        "SectionName"
+        ),
+        "Select Section"
+        )
+
+
+    </div>
+
+
+    <br />
+
+
+    <div>
+
+        <label>
+            Teacher
+        </label>
+
+        <br />
+
+
+        @Html.DropDownListFor(
+        x => x.TeacherId,
+        new SelectList(
+        ViewBag.Teachers,
+        "TeacherId",
+        "TeacherName"
+        ),
+        "Select Teacher"
+        )
+
+
+    </div>
+
+
+    <br />
+
+
+    <button type="submit">
+        Save Assignment
+    </button>
+
+
+}

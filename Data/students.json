@@ -1,0 +1,10 @@
+[
+  {
+    "StudentId": 1,
+    "StudentName": "Rahim",
+    "StudentEmail": "rahim@example.com",
+    "Department": "CSE",
+    "Semester": "Spring 2026",
+    "TeacherId": 1
+  }
+]

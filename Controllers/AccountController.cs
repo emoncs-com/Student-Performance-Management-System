@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using StudentPerformanceManagementSystem.Helpers;
 using StudentPerformanceManagementSystem.Models;
@@ -23,12 +24,10 @@ namespace StudentPerformanceManagementSystem.Controllers
             // Read users from JSON
             var users = JsonHelper.ReadJson<User>("users.json");
 
-            // Check username and password
-            var user = users.FirstOrDefault(x =>
-                x.Username == model.Username &&
-                x.Password == model.Password);
+            // Find user by username, then verify the hashed password
+            var user = users.FirstOrDefault(x => x.Username == model.Username);
 
-            if (user == null)
+            if (user == null || !CheckPassword(user, model.Password, users))
             {
                 ViewBag.Error = "Invalid Username or Password";
                 return View(model);
@@ -53,6 +52,21 @@ namespace StudentPerformanceManagementSystem.Controllers
                     ViewBag.Error = "Invalid User Role";
                     return View(model);
             }
+        }
+
+        // Verifies a password. Old plain-text passwords still work once,
+        // and are upgraded to a hash automatically on successful login.
+        private static bool CheckPassword(User user, string password, List<User> users)
+        {
+            if (PasswordHelper.IsHashed(user.Password))
+                return PasswordHelper.VerifyPassword(password, user.Password);
+
+            if (user.Password != password)
+                return false;
+
+            user.Password = PasswordHelper.HashPassword(password);
+            JsonHelper.WriteJson("users.json", users);
+            return true;
         }
 
         // Logout

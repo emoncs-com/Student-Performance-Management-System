@@ -22,6 +22,7 @@ The goal of this project is to improve academic management through organized dat
 
 * User login system
 * Session-based authentication
+* Salted, hashed password storage (PBKDF2)
 * Role-based access control
 
 Supported roles:
@@ -108,6 +109,46 @@ Supported scenarios:
 * One subject can have multiple sections
 * One teacher can handle multiple sections
 * Different teachers can teach different sections of the same subject
+
+---
+
+# ▶️ Getting Started
+
+### Requirements
+
+* Windows with **Visual Studio 2019 / 2022** (ASP.NET and web development workload)
+* **.NET Framework 4.8**
+
+### Run locally
+
+1. Clone the repository
+
+   ```
+   git clone https://github.com/emoncs-com/Student-Performance-Management-System.git
+   ```
+
+2. Open `StudentPerformanceManagementSystem.csproj` in Visual Studio
+3. Restore NuGet packages (right-click the solution → **Restore NuGet Packages**)
+4. Press **F5** to run with IIS Express
+5. Log in from the `/Account/Login` page
+
+### Demo accounts
+
+| Role    | Username   | Password |
+| ------- | ---------- | -------- |
+| Admin   | `admin`    | `123`    |
+| Teacher | `teacher1` | `123`    |
+| Student | `student1` | `123`    |
+
+> Demo passwords are for local testing only.
+
+---
+
+# 🔒 Security
+
+* Passwords are stored as salted **PBKDF2-SHA256** hashes (100,000 iterations), never as plain text
+* Old plain-text passwords are upgraded to a hash automatically on the next successful login
+* Role-based access keeps each user inside their own module
 
 ---
 
@@ -277,6 +318,11 @@ The system aims to make academic monitoring easier, more efficient, and data-dri
 ---
 
 # 👨‍💻 Developer
+
+**Emon Mahmud**
+
+* GitHub: [@emoncs-com](https://github.com/emoncs-com)
+* Email: emonmahmudiubat@gmail.com
 
 Developed as an academic software engineering project.
 

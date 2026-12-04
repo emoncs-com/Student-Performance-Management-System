@@ -3,21 +3,21 @@
     "UserId": 1,
     "ReferenceId": 0,
     "Username": "admin",
-    "Password": "123",
+    "Password": "PBKDF2$100000$8wzSrAPpLIOZun2qBgrM4w==$rWq4zWqZx2oAuKTkdqPyGfTBLJgcAN3i7fubzU+YMsA=",
     "Role": "Admin"
   },
   {
     "UserId": 2,
     "ReferenceId": 1,
     "Username": "teacher1",
-    "Password": "123",
+    "Password": "PBKDF2$100000$XsiRkElydk4HNnpqMfCTUQ==$C+ljvGp0KeBve9/Ryl8r6C5GCaXn3eZv061+Mwh9pf4=",
     "Role": "Teacher"
   },
   {
     "UserId": 3,
     "ReferenceId": 1,
     "Username": "student1",
-    "Password": "123",
+    "Password": "PBKDF2$100000$ZtDtOeozugNjtuvxdL0Htg==$14oGFjf8oIJVmxZ1Uq1WMFOy344axwyACiuAx9fLbCY=",
     "Role": "Student"
   }
 ]

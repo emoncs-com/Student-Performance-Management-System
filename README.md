@@ -4,6 +4,10 @@
 A web-based academic performance management platform built to simplify student evaluation, course management, and performance tracking.
 </p>
 
+## 🌐 Live Demo
+
+**http://spms-emon.runasp.net** — log in with `admin`, `teacher1` or `student1` (password `123`).
+
 ---
 
 ## 📌 Project Overview

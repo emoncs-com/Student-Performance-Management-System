@@ -1,33 +1,18 @@
-﻿@{
-    ViewBag.Title = "Home Page";
+@{
+    ViewBag.Title = "Welcome";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
 }
 
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
+<span class="pill pill-blue mb-3">Academic project</span>
+<h2>Student Performance Management System</h2>
+<p class="text-secondary mb-4">A single platform for administrators, teachers and students to manage courses, publish marks and follow academic progress.</p>
 
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
-    </div>
-</main>
+<div class="d-grid gap-2">
+    <a class="btn btn-primary btn-lg" href="@Url.Action("Login", "Account")"><i class="bi bi-box-arrow-in-right"></i> Log in</a>
+    <a class="btn btn-soft" href="https://github.com/emoncs-com/Student-Performance-Management-System" target="_blank" rel="noopener"><i class="bi bi-github"></i> View source on GitHub</a>
+</div>
+
+<div class="demo-box">
+    <strong>Try it:</strong> log in with a demo account (password <code>123</code>) &mdash;
+    <code>admin</code>, <code>teacher1</code> or <code>student1</code>.
+</div>

@@ -1,35 +1,52 @@
-﻿@model StudentPerformanceManagementSystem.Models.LoginViewModel
-
+@model StudentPerformanceManagementSystem.Models.LoginViewModel
 @{
-    ViewBag.Title = "Login";
+    ViewBag.Title = "Log in";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
 }
 
-<h2>Login</h2>
+<h2>Welcome back</h2>
+<p class="text-secondary mb-4">Log in to continue to your dashboard.</p>
 
 @if (ViewBag.Error != null)
 {
-    <p style="color:red">
-        @ViewBag.Error
-    </p>
+    <div class="flash flash-error"><i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Error</div>
 }
 
-@using (Html.BeginForm("Login", "Account", FormMethod.Post))
+@using (Html.BeginForm("Login", "Account", new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { }))
 {
-    <div>
-        <label>Username</label>
-        @Html.TextBoxFor(x => x.Username)
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label" for="Username">Username</label>
+        @Html.TextBoxFor(x => x.Username, new { @class = "form-control", autocomplete = "username", autofocus = "autofocus" })
+        @Html.ValidationMessageFor(x => x.Username)
     </div>
 
-    <br />
-
-    <div>
-        <label>Password</label>
-        @Html.PasswordFor(x => x.Password)
+    <div class="mb-4">
+        <label class="form-label" for="Password">Password</label>
+        @Html.PasswordFor(x => x.Password, new { @class = "form-control", autocomplete = "current-password" })
+        @Html.ValidationMessageFor(x => x.Password)
     </div>
 
-    <br />
+    <button type="submit" class="btn btn-primary w-100 btn-lg">Log in</button>
+}
 
-    <button type="submit">
-        Login
-    </button>
+<div class="demo-box">
+    <strong>Demo accounts</strong> (password <code>123</code>) &mdash; click to fill:
+    <div>
+        <button type="button" data-user="admin">Admin</button>
+        <button type="button" data-user="teacher1">Teacher</button>
+        <button type="button" data-user="student1">Student</button>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        document.querySelectorAll('[data-user]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                document.getElementById('Username').value = b.getAttribute('data-user');
+                document.getElementById('Password').value = '123';
+            });
+        });
+    </script>
 }

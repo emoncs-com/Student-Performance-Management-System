@@ -1,0 +1,109 @@
+@model StudentPerformanceManagementSystem.Models.MarksEntryViewModel
+@{
+    ViewBag.Title = "Marks - " + Model.Course.SubjectCode;
+}
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@Url.Action("Dashboard")">My Courses</a> / Marks</div>
+        <h1>@Model.Course.SubjectCode &middot; Section @Model.Course.SectionName</h1>
+        <p>@Model.Course.SubjectName &middot; @Model.Rows.Count student(s)</p>
+    </div>
+</div>
+
+@if (ViewBag.Error != null)
+{
+    <div class="flash flash-error"><i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Error</div>
+}
+
+<div class="flash flash-info">
+    <i class="bi bi-info-circle"></i>
+    <span>Enter each mark as a score out of <b>100</b>. Weights: Mid 25%, Class Test 10%, Assignment 10%, Attendance 5%, Final 50%. Leave a cell empty if it is not marked yet.</span>
+</div>
+
+@if (!Model.Rows.Any())
+{
+    <div class="card-x"><div class="empty"><i class="bi bi-people"></i>No students are enrolled in this section yet.</div></div>
+}
+else
+{
+    using (Html.BeginForm("Marks", "Teacher", new { id = Model.Course.SectionId }, FormMethod.Post, new { id = "marks-form" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card-x p-0">
+            <div class="table-wrap border-0">
+                <table class="table-x">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th class="text-center">Mid <small>(25%)</small></th>
+                            <th class="text-center">CT <small>(10%)</small></th>
+                            <th class="text-center">Assign. <small>(10%)</small></th>
+                            <th class="text-center">Attend. <small>(5%)</small></th>
+                            <th class="text-center">Final <small>(50%)</small></th>
+                            <th class="text-center">Total</th>
+                            <th class="text-center">Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Rows.Count; i++)
+                        {
+                            var r = Model.Rows[i];
+                            <tr data-row>
+                                <td>
+                                    @Html.HiddenFor(x => x.Rows[i].StudentId)
+                                    <div class="cell-title">@r.StudentName</div>
+                                </td>
+                                <td class="text-center">@Html.TextBoxFor(x => x.Rows[i].MidExam, new { @class = "form-control mark-input d-inline-block", type = "number", min = "0", max = "100", step = "any", data_w = "25" })</td>
+                                <td class="text-center">@Html.TextBoxFor(x => x.Rows[i].ClassTest, new { @class = "form-control mark-input d-inline-block", type = "number", min = "0", max = "100", step = "any", data_w = "10" })</td>
+                                <td class="text-center">@Html.TextBoxFor(x => x.Rows[i].Assignment, new { @class = "form-control mark-input d-inline-block", type = "number", min = "0", max = "100", step = "any", data_w = "10" })</td>
+                                <td class="text-center">@Html.TextBoxFor(x => x.Rows[i].Attendance, new { @class = "form-control mark-input d-inline-block", type = "number", min = "0", max = "100", step = "any", data_w = "5" })</td>
+                                <td class="text-center">@Html.TextBoxFor(x => x.Rows[i].FinalExam, new { @class = "form-control mark-input d-inline-block", type = "number", min = "0", max = "100", step = "any", data_w = "50" })</td>
+                                <td class="text-center fw-bold" data-total>@r.Total.ToString("0.##")</td>
+                                <td class="text-center"><span class="grade pill-gray" data-grade>@r.Grade</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> Save marks</button>
+            <a class="btn btn-link text-secondary" href="@Url.Action("Dashboard")">Back</a>
+        </div>
+    }
+}
+
+@section scripts {
+    <script>
+        // Live preview of total and grade while typing (the server recalculates on save)
+        (function () {
+            var cuts = [[80, 'A+'], [75, 'A'], [70, 'A-'], [65, 'B+'], [60, 'B'], [55, 'B-'], [50, 'C+'], [45, 'C'], [40, 'D']];
+            function gradeFor(t) { for (var i = 0; i < cuts.length; i++) if (t >= cuts[i][0]) return cuts[i][1]; return 'F'; }
+            function tone(g) { return g === 'F' ? 'pill-red' : g === '-' ? 'pill-gray' : g.charAt(0) === 'A' ? 'pill-teal' : 'pill-blue'; }
+
+            function update(row) {
+                var total = 0, filled = 0, inputs = row.querySelectorAll('input[data-w]');
+                inputs.forEach(function (inp) {
+                    if (inp.value === '') return;
+                    var v = parseFloat(inp.value);
+                    if (isNaN(v)) return;
+                    total += v * parseFloat(inp.getAttribute('data-w')) / 100;
+                    filled++;
+                });
+                var g = filled === inputs.length ? gradeFor(Math.round(total * 100) / 100) : '-';
+                row.querySelector('[data-total]').textContent = (Math.round(total * 100) / 100).toString();
+                var badge = row.querySelector('[data-grade]');
+                badge.textContent = g;
+                badge.className = 'grade ' + tone(g);
+            }
+
+            document.querySelectorAll('tr[data-row]').forEach(function (row) {
+                update(row);
+                row.addEventListener('input', function () { update(row); });
+            });
+        })();
+    </script>
+}

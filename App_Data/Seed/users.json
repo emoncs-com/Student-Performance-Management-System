@@ -1,0 +1,65 @@
+[
+  {
+    "UserId": 1,
+    "ReferenceId": 0,
+    "Username": "admin",
+    "Password": "PBKDF2$100000$2Q4yzsatqhpDmx0g76To1g==$JGyU1vKdnM5kFSmvsxMV7Cvw1saeo42N5GM+pf77tC0=",
+    "Role": "Admin"
+  },
+  {
+    "UserId": 2,
+    "ReferenceId": 1,
+    "Username": "teacher1",
+    "Password": "PBKDF2$100000$tPjjp5tqQbycxER82IHs0A==$gJTfP5YfVKloNEYDPPUzpauqwwokcyTjYzuWq08GA4U=",
+    "Role": "Teacher"
+  },
+  {
+    "UserId": 3,
+    "ReferenceId": 1,
+    "Username": "student1",
+    "Password": "PBKDF2$100000$B9sEy9ePvJGoHOKg/Wc5uw==$uvne6F1LEzh0WFb+elPlU/CF1sDVm7kmyUAZPfOoGCM=",
+    "Role": "Student"
+  },
+  {
+    "UserId": 4,
+    "ReferenceId": 2,
+    "Username": "teacher2",
+    "Password": "PBKDF2$100000$l6z/VuQ9q+YadLGinaA0Rw==$UjPSHiGpIVkzvvrpB+7zQDEHpqEfsN33NnchS0nOOrI=",
+    "Role": "Teacher"
+  },
+  {
+    "UserId": 5,
+    "ReferenceId": 2,
+    "Username": "student2",
+    "Password": "PBKDF2$100000$sLbuw2DIyukQTuL0YmfLaA==$gb9MVHggdCeqJLo/t1coX0qEGZKXUKUTLS5fFDVan/8=",
+    "Role": "Student"
+  },
+  {
+    "UserId": 6,
+    "ReferenceId": 3,
+    "Username": "student3",
+    "Password": "PBKDF2$100000$vF57SjJguQ+fSXvRX+L7tw==$TRwmrii05uYyB4IJxrkUyCwowvHpxA6RnHXYcnX2X4Y=",
+    "Role": "Student"
+  },
+  {
+    "UserId": 7,
+    "ReferenceId": 4,
+    "Username": "student4",
+    "Password": "PBKDF2$100000$jB/TPC8eBTeXVrq78gDHkA==$ZBx6WLv96ebAHy8sEtygPBSoKR0b3ExtjmFa14HdUZ0=",
+    "Role": "Student"
+  },
+  {
+    "UserId": 8,
+    "ReferenceId": 5,
+    "Username": "student5",
+    "Password": "PBKDF2$100000$NghKKufOplGA4JL2n+0drQ==$1WxDCzT0Sp3s4dvscFU1rh7e9S/PCwRbiqE/AuerMb4=",
+    "Role": "Student"
+  },
+  {
+    "UserId": 9,
+    "ReferenceId": 6,
+    "Username": "student6",
+    "Password": "PBKDF2$100000$BRwYsi6x10CpXXcWJI0X4g==$K5LjWrTZJ3TgGM4FWm0BLqk9LFbtqgwUd+4+Fpa35bY=",
+    "Role": "Student"
+  }
+]

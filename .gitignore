@@ -15,3 +15,9 @@ packages/
 
 # Temporary files
 *.tmp
+# Live data written by the running app (demo data lives in App_Data/Seed)
+App_Data/*.json
+App_Data/*.tmp
+
+# Publish output
+publish/

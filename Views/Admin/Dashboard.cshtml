@@ -1,81 +1,107 @@
-﻿@{
+@model StudentPerformanceManagementSystem.Models.AdminDashboardViewModel
+@{
     ViewBag.Title = "Admin Dashboard";
+    int maxGrade = Math.Max(1, Model.GradeDistribution.Values.DefaultIfEmpty(0).Max());
 }
 
-<h2>Admin Dashboard</h2>
-
-<h3>Welcome, Admin</h3>
-
-<hr />
-
-<div>
-    <h4>Total Students</h4>
-    <h2>@ViewBag.TotalStudents</h2>
+<div class="page-head">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>An overview of students, courses and results.</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Index", "Enrollment")"><i class="bi bi-person-plus"></i> Enroll students</a>
 </div>
 
-<br />
-
-<div>
-    <h4>Total Teachers</h4>
-    <h2>@ViewBag.TotalTeachers</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-blue"><i class="bi bi-people"></i></span>
+            <div><div class="stat-value">@Model.TotalStudents</div><div class="stat-label">Students</div></div></div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-teal"><i class="bi bi-person-badge"></i></span>
+            <div><div class="stat-value">@Model.TotalTeachers</div><div class="stat-label">Teachers</div></div></div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-amber"><i class="bi bi-journal-bookmark"></i></span>
+            <div><div class="stat-value">@Model.TotalSubjects <small class="fs-6 text-secondary fw-semibold">/ @Model.TotalSections sections</small></div><div class="stat-label">Subjects</div></div></div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-red"><i class="bi bi-exclamation-triangle"></i></span>
+            <div><div class="stat-value">@Model.AtRiskCount</div><div class="stat-label">At-risk enrollments</div></div></div>
+    </div>
 </div>
 
-<br />
+<div class="row g-3">
+    <div class="col-xl-8">
+        <div class="card-x h-100">
+            <div class="card-head">
+                <div>
+                    <h2>Course sections</h2>
+                    <div class="sub mb-0">@Model.TotalEnrollments enrollments across @Model.TotalSections sections</div>
+                </div>
+                <a class="btn btn-soft btn-sm" href="@Url.Action("Index", "Section")">Manage</a>
+            </div>
 
-<div>
-    <h4>Total Subjects</h4>
-    <h2>@ViewBag.TotalSubjects</h2>
+            @if (!Model.Courses.Any())
+            {
+                <div class="empty"><i class="bi bi-collection"></i>No sections yet. Add a subject, then a section.</div>
+            }
+            else
+            {
+                <div class="table-wrap">
+                    <table class="table-x">
+                        <thead><tr><th>Course</th><th>Teacher</th><th>Students</th><th>Results done</th></tr></thead>
+                        <tbody>
+                            @foreach (var c in Model.Courses)
+                            {
+                                var pct = c.StudentCount == 0 ? 0 : c.MarksCompleted * 100 / c.StudentCount;
+                                <tr>
+                                    <td><div class="cell-title">@c.SubjectCode &middot; Sec @c.SectionName</div><div class="cell-sub">@c.SubjectName</div></td>
+                                    <td>
+                                        @if (c.TeacherId == 0)
+                                        {
+                                            <a class="pill pill-amber text-decoration-none" href="@Url.Action("Create", "CourseAssignment", new { sectionId = c.SectionId })">Assign teacher</a>
+                                        }
+                                        else
+                                        {
+                                            @c.TeacherName
+                                        }
+                                    </td>
+                                    <td>@c.StudentCount</td>
+                                    <td style="min-width:140px">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="bar flex-grow-1"><span style="width:@(pct)%"></span></div>
+                                            <small class="text-secondary">@c.MarksCompleted/@c.StudentCount</small>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card-x h-100">
+            <h2>Grade distribution</h2>
+            <div class="sub">Completed results only</div>
+            @foreach (var g in Model.GradeDistribution)
+            {
+                <div class="dist-row">
+                    <b>@g.Key</b>
+                    <div class="bar"><span style="width:@(g.Value * 100 / maxGrade)%; background:@(g.Key == "F" ? "var(--spms-red)" : g.Key.StartsWith("A") ? "var(--spms-teal)" : "var(--spms-primary)")"></span></div>
+                    <span class="text-secondary text-end">@g.Value</span>
+                </div>
+            }
+        </div>
+    </div>
 </div>
 
-<br />
-
-<div>
-    <h4>Total Sections</h4>
-    <h2>@ViewBag.TotalSections</h2>
+<h2 class="fs-5 mt-4 mb-3">Quick actions</h2>
+<div class="row g-3">
+    <div class="col-md-6 col-xl-4"><a class="quick" href="@Url.Action("Create", "ManageStudent")"><span class="stat-icon tone-blue"><i class="bi bi-person-add"></i></span><div><strong>Add a student</strong><span>Creates their login too</span></div></a></div>
+    <div class="col-md-6 col-xl-4"><a class="quick" href="@Url.Action("Create", "ManageTeacher")"><span class="stat-icon tone-teal"><i class="bi bi-person-badge"></i></span><div><strong>Add a teacher</strong><span>Creates their login too</span></div></a></div>
+    <div class="col-md-6 col-xl-4"><a class="quick" href="@Url.Action("Create", "Subject")"><span class="stat-icon tone-amber"><i class="bi bi-journal-plus"></i></span><div><strong>Add a subject</strong><span>Then add its sections</span></div></a></div>
 </div>
-
-
-<hr />
-
-<h3>Management</h3>
-
-<br />
-
-<a href="#">
-    Manage Students
-</a>
-
-<br />
-<br />
-
-<a href="#">
-    Manage Teachers
-</a>
-
-<br />
-<br />
-
-<a href="#">
-    Manage Subjects
-</a>
-
-<br />
-<br />
-
-<a href="#">
-    Manage Sections
-</a>
-
-<br />
-<br />
-
-<a href="#">
-    Assign Teacher
-</a>
-
-<br />
-<br />
-
-<a href="#">
-    Assign Students
-</a>

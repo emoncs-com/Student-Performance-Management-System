@@ -1,0 +1,61 @@
+@model StudentPerformanceManagementSystem.Models.NewStudentViewModel
+@{
+    ViewBag.Title = "Add Student";
+}
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@Url.Action("Index")">Students</a> / Add</div>
+        <h1>Add student</h1>
+        <p>This also creates the student's login account.</p>
+    </div>
+</div>
+
+<div class="card-x form-narrow">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <h3 class="mb-3">Profile</h3>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.StudentName, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.StudentName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(x => x.StudentName)
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.StudentEmail, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.StudentEmail, new { @class = "form-control", type = "email" })
+                @Html.ValidationMessageFor(x => x.StudentEmail)
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.Department, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.Department, new { @class = "form-control", placeholder = "e.g. CSE" })
+                @Html.ValidationMessageFor(x => x.Department)
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.Semester, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.Semester, new { @class = "form-control", placeholder = "e.g. Fall 2026" })
+                @Html.ValidationMessageFor(x => x.Semester)
+            </div>
+        </div>
+
+        <h3 class="mb-3">Login</h3>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.Username, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.Username, new { @class = "form-control", autocomplete = "off" })
+                @Html.ValidationMessageFor(x => x.Username)
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.Password, new { @class = "form-label" })
+                @Html.PasswordFor(x => x.Password, new { @class = "form-control", autocomplete = "new-password" })
+                @Html.ValidationMessageFor(x => x.Password)
+                <small class="text-secondary">At least 6 characters.</small>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save student</button>
+        <a class="btn btn-link text-secondary" href="@Url.Action("Index")">Cancel</a>
+    }
+</div>

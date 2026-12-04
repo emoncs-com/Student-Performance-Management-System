@@ -1,0 +1,26 @@
+[
+  {
+    "AssignmentId": 1,
+    "SubjectId": 1,
+    "SectionId": 1,
+    "TeacherId": 1
+  },
+  {
+    "AssignmentId": 2,
+    "SubjectId": 1,
+    "SectionId": 2,
+    "TeacherId": 2
+  },
+  {
+    "AssignmentId": 3,
+    "SubjectId": 2,
+    "SectionId": 3,
+    "TeacherId": 1
+  },
+  {
+    "AssignmentId": 4,
+    "SubjectId": 3,
+    "SectionId": 4,
+    "TeacherId": 2
+  }
+]

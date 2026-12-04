@@ -1,0 +1,229 @@
+@model StudentPerformanceManagementSystem.Models.StudentDashboardViewModel
+@{
+    ViewBag.Title = "My Dashboard";
+    var completed = Model.Results.Count(r => r.IsComplete);
+    var unread = Model.Notifications.Count(n => !n.IsRead);
+}
+@functions {
+    string Show(double? v) { return v.HasValue ? v.Value.ToString("0.#") : "–"; }
+    // Safe to place inside a <script> block (escapes <, >, & and quotes)
+    string ToJson(object value)
+    {
+        return Newtonsoft.Json.JsonConvert.SerializeObject(value,
+            new Newtonsoft.Json.JsonSerializerSettings { StringEscapeHandling = Newtonsoft.Json.StringEscapeHandling.EscapeHtml });
+    }
+    string GradeTone(string g) { return g == "F" ? "pill-red" : g == "-" ? "pill-gray" : g.StartsWith("A") ? "pill-teal" : "pill-blue"; }
+}
+
+<div class="page-head">
+    <div>
+        <h1>Hi, @Model.Student.StudentName</h1>
+        <p>@Model.Student.Department &middot; @Model.Student.Semester</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-blue"><i class="bi bi-journal-bookmark"></i></span>
+            <div><div class="stat-value">@Model.Results.Count</div><div class="stat-label">Enrolled courses</div></div></div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-teal"><i class="bi bi-check2-circle"></i></span>
+            <div><div class="stat-value">@completed</div><div class="stat-label">Results published</div></div></div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-amber"><i class="bi bi-graph-up"></i></span>
+            <div><div class="stat-value">@(Model.Average.HasValue ? Model.Average.Value.ToString("0.#") : "–")</div><div class="stat-label">Average score</div></div></div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card-x stat"><span class="stat-icon tone-red"><i class="bi bi-exclamation-triangle"></i></span>
+            <div><div class="stat-value">@Model.AtRiskCount</div><div class="stat-label">Courses at risk</div></div></div>
+    </div>
+</div>
+
+@if (Model.AtRiskCount > 0)
+{
+    <div class="flash flash-error"><i class="bi bi-exclamation-octagon-fill"></i> You are below the pass mark (40%) in @Model.AtRiskCount course(s). Talk to your teacher early &mdash; there is still time to improve.</div>
+}
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        <div class="card-x mb-3">
+            <h2>Performance</h2>
+            <div class="sub">Your current weighted score in each course (out of 100). Dashed line = pass mark.</div>
+            @if (!Model.Results.Any())
+            {
+                <div class="empty"><i class="bi bi-bar-chart"></i>No courses yet.</div>
+            }
+            else
+            {
+                <div style="height:260px"><canvas id="perfChart" aria-label="Score per course chart" role="img"></canvas></div>
+            }
+        </div>
+
+        <h2 class="fs-5 mt-4 mb-3">My courses</h2>
+        @if (!Model.Results.Any())
+        {
+            <div class="card-x"><div class="empty"><i class="bi bi-journal-x"></i>You are not enrolled in any course yet.</div></div>
+        }
+        <div class="row g-3">
+            @foreach (var r in Model.Results)
+            {
+                <div class="col-md-6">
+                    <div class="course-card">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <div class="code">@r.Course.SubjectCode &middot; SECTION @r.Course.SectionName</div>
+                                <h3>@r.Course.SubjectName</h3>
+                                <div class="teacher"><i class="bi bi-person"></i> @r.Course.TeacherName</div>
+                            </div>
+                            <span class="grade @GradeTone(r.Grade)">@r.Grade</span>
+                        </div>
+
+                        <div class="marks-grid">
+                            <div><small>Mid</small><b>@Show(r.Marks.MidExam)</b></div>
+                            <div><small>CT</small><b>@Show(r.Marks.ClassTest)</b></div>
+                            <div><small>Assign</small><b>@Show(r.Marks.Assignment)</b></div>
+                            <div><small>Attend</small><b>@Show(r.Marks.Attendance)</b></div>
+                            <div><small>Final</small><b>@Show(r.Marks.FinalExam)</b></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-secondary">Total @(r.IsComplete ? "" : "so far")</span>
+                            <b>@r.CurrentTotal.ToString("0.##") / 100</b>
+                        </div>
+                        <div class="bar"><span style="width:@(Math.Min(100, r.CurrentTotal))%; background:@(r.IsAtRisk ? "var(--spms-red)" : "var(--spms-primary)")"></span></div>
+
+                        <div class="mt-2">
+                            @if (r.IsComplete)
+                            {
+                                <span class="pill @(r.Status == "Pass" ? "pill-teal" : "pill-red")">@r.Status</span>
+                            }
+                            else
+                            {
+                                <span class="pill pill-gray">@r.Status &middot; @r.WeightCovered% marked</span>
+                            }
+                            @if (r.IsAtRisk)
+                            {
+                                <span class="pill pill-red">At risk</span>
+                            }
+                        </div>
+
+                        @if (r.FinalNeededForAPlus.HasValue)
+                        {
+                            if (r.FinalNeededForAPlus.Value <= 0)
+                            {
+                                <div class="hint tone-teal"><i class="bi bi-trophy"></i> You already have enough for an A+ — keep it up in the final!</div>
+                            }
+                            else if (r.FinalNeededForAPlus.Value <= 100)
+                            {
+                                <div class="hint tone-blue"><i class="bi bi-bullseye"></i> Score <b>@r.FinalNeededForAPlus.Value.ToString("0.#")</b> or more in the final to get an A+.</div>
+                            }
+                            else
+                            {
+                                <div class="hint tone-amber"><i class="bi bi-info-circle"></i> An A+ is out of reach now, but a strong final can still lift your grade.</div>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card-x">
+            <div class="card-head">
+                <div>
+                    <h2>Notifications</h2>
+                    <div class="sub mb-0">@(unread == 0 ? "You're all caught up" : unread + " unread")</div>
+                </div>
+                @if (unread > 0)
+                {
+                    using (Html.BeginForm("MarkNotificationsRead", "Student", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-soft btn-sm">Mark all read</button>
+                    }
+                }
+            </div>
+
+            @if (!Model.Notifications.Any())
+            {
+                <div class="empty py-3"><i class="bi bi-bell"></i>No notifications.</div>
+            }
+            @foreach (var n in Model.Notifications)
+            {
+                <div class="note @(n.IsRead ? "" : "unread")">
+                    <span class="note-dot"></span>
+                    <div>
+                        <strong>@n.Title</strong>
+                        <p>@n.Message</p>
+                        <time>@n.CreatedAt.ToString("dd MMM yyyy, h:mm tt")</time>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="card-x">
+            <h2>How grades work</h2>
+            <div class="sub">Weighted total out of 100</div>
+            <table class="table table-sm small mb-0">
+                <tr><td>Mid term</td><td class="text-end">25%</td></tr>
+                <tr><td>Final exam</td><td class="text-end">50%</td></tr>
+                <tr><td>Class test</td><td class="text-end">10%</td></tr>
+                <tr><td>Assignment</td><td class="text-end">10%</td></tr>
+                <tr><td>Attendance</td><td class="text-end">5%</td></tr>
+            </table>
+            <div class="small text-secondary mt-2">A+ 80+, A 75+, A- 70+, B+ 65+, B 60+, B- 55+, C+ 50+, C 45+, D 40+, below 40 F.</div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @if (Model.Results.Any())
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+        <script>
+            (function () {
+                var labels = @Html.Raw(ToJson(Model.Results.Select(r => r.Course.SubjectCode)));
+                var scores = @Html.Raw(ToJson(Model.Results.Select(r => r.CurrentTotal)));
+                var risk = @Html.Raw(ToJson(Model.Results.Select(r => r.IsAtRisk)));
+                var done = @Html.Raw(ToJson(Model.Results.Select(r => r.IsComplete)));
+
+                var colors = scores.map(function (s, i) {
+                    if (risk[i]) return '#d64545';
+                    return done[i] ? '#2f5bea' : '#9db2f5';
+                });
+
+                var passLine = {
+                    id: 'passLine',
+                    afterDatasetsDraw: function (chart) {
+                        var y = chart.scales.y.getPixelForValue(40), ctx = chart.ctx, area = chart.chartArea;
+                        ctx.save();
+                        ctx.setLineDash([5, 5]);
+                        ctx.strokeStyle = '#d64545';
+                        ctx.beginPath(); ctx.moveTo(area.left, y); ctx.lineTo(area.right, y); ctx.stroke();
+                        ctx.restore();
+                    }
+                };
+
+                new Chart(document.getElementById('perfChart'), {
+                    type: 'bar',
+                    data: { labels: labels, datasets: [{ data: scores, backgroundColor: colors, borderRadius: 8, maxBarThickness: 56 }] },
+                    options: {
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { label: function (c) { return c.parsed.y + ' / 100' + (done[c.dataIndex] ? '' : ' (so far)'); } } }
+                        },
+                        scales: {
+                            y: { min: 0, max: 100, ticks: { stepSize: 20 }, grid: { color: '#eef1f6' } },
+                            x: { grid: { display: false } }
+                        }
+                    },
+                    plugins: [passLine]
+                });
+            })();
+        </script>
+    }
+}

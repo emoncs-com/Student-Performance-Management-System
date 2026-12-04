@@ -1,0 +1,122 @@
+[
+  {
+    "MarkId": 1,
+    "StudentId": 1,
+    "SectionId": 1,
+    "MidExam": 78,
+    "ClassTest": 85,
+    "Assignment": 90,
+    "Attendance": 100,
+    "FinalExam": 82
+  },
+  {
+    "MarkId": 2,
+    "StudentId": 1,
+    "SectionId": 3,
+    "MidExam": 70,
+    "ClassTest": 80,
+    "Assignment": 85,
+    "Attendance": 95,
+    "FinalExam": null
+  },
+  {
+    "MarkId": 3,
+    "StudentId": 1,
+    "SectionId": 4,
+    "MidExam": 65,
+    "ClassTest": 70,
+    "Assignment": 75,
+    "Attendance": 90,
+    "FinalExam": 68
+  },
+  {
+    "MarkId": 4,
+    "StudentId": 2,
+    "SectionId": 1,
+    "MidExam": 88,
+    "ClassTest": 90,
+    "Assignment": 95,
+    "Attendance": 100,
+    "FinalExam": 91
+  },
+  {
+    "MarkId": 5,
+    "StudentId": 2,
+    "SectionId": 3,
+    "MidExam": 82,
+    "ClassTest": 75,
+    "Assignment": 90,
+    "Attendance": 100,
+    "FinalExam": null
+  },
+  {
+    "MarkId": 6,
+    "StudentId": 3,
+    "SectionId": 1,
+    "MidExam": 55,
+    "ClassTest": 60,
+    "Assignment": 70,
+    "Attendance": 80,
+    "FinalExam": 58
+  },
+  {
+    "MarkId": 7,
+    "StudentId": 3,
+    "SectionId": 4,
+    "MidExam": 48,
+    "ClassTest": 50,
+    "Assignment": 60,
+    "Attendance": 70,
+    "FinalExam": null
+  },
+  {
+    "MarkId": 8,
+    "StudentId": 4,
+    "SectionId": 2,
+    "MidExam": 72,
+    "ClassTest": 78,
+    "Assignment": 80,
+    "Attendance": 90,
+    "FinalExam": 76
+  },
+  {
+    "MarkId": 9,
+    "StudentId": 4,
+    "SectionId": 3,
+    "MidExam": 66,
+    "ClassTest": 70,
+    "Assignment": 75,
+    "Attendance": 85,
+    "FinalExam": null
+  },
+  {
+    "MarkId": 10,
+    "StudentId": 5,
+    "SectionId": 2,
+    "MidExam": 30,
+    "ClassTest": 35,
+    "Assignment": 40,
+    "Attendance": 60,
+    "FinalExam": 32
+  },
+  {
+    "MarkId": 11,
+    "StudentId": 5,
+    "SectionId": 4,
+    "MidExam": 28,
+    "ClassTest": 30,
+    "Assignment": 50,
+    "Attendance": 55,
+    "FinalExam": null
+  },
+  {
+    "MarkId": 12,
+    "StudentId": 6,
+    "SectionId": 2,
+    "MidExam": 90,
+    "ClassTest": 95,
+    "Assignment": 100,
+    "Attendance": 100,
+    "FinalExam": 88
+  }
+]

@@ -1,39 +1,109 @@
-﻿<!DOCTYPE html>
-<html>
+@using StudentPerformanceManagementSystem.Helpers
+@{
+    var user = SessionHelper.CurrentUser;
+    var controller = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+    var action = (ViewContext.RouteData.Values["action"] ?? "").ToString();
+    var initial = user != null && !string.IsNullOrEmpty(user.Username) ? user.Username.Substring(0, 1).ToUpper() : "?";
+}
+@helper NavLink(string text, string icon, string action, string controller, bool active)
+{
+    <a class="side-link @(active ? "active" : "")" href="@Url.Action(action, controller)">
+        <i class="bi @icon"></i> @text
+    </a>
+}
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - My ASP.NET Application</title>
+    <title>@ViewBag.Title - SPMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     @Styles.Render("~/Content/css")
-    @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-        <div class="container">
-            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <div class="container body-content">
-        @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
-        </footer>
+    <div class="app">
+        @if (user != null)
+        {
+            <aside class="sidebar" id="sidebar">
+                <a class="brand" href="@Url.Action("Dashboard", user.Role)">
+                    <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                    <span>SPMS<small>Performance Management</small></span>
+                </a>
+
+                @if (user.Role == "Admin")
+                {
+                    <div class="nav-label">Overview</div>
+                    @NavLink("Dashboard", "bi-grid-1x2", "Dashboard", "Admin", controller == "Admin")
+                    <div class="nav-label">People</div>
+                    @NavLink("Students", "bi-people", "Index", "ManageStudent", controller == "ManageStudent")
+                    @NavLink("Teachers", "bi-person-badge", "Index", "ManageTeacher", controller == "ManageTeacher")
+                    <div class="nav-label">Academics</div>
+                    @NavLink("Subjects", "bi-journal-bookmark", "Index", "Subject", controller == "Subject")
+                    @NavLink("Sections", "bi-collection", "Index", "Section", controller == "Section")
+                    @NavLink("Assign Teachers", "bi-diagram-3", "Index", "CourseAssignment", controller == "CourseAssignment")
+                    @NavLink("Enrollments", "bi-person-plus", "Index", "Enrollment", controller == "Enrollment")
+                }
+                else if (user.Role == "Teacher")
+                {
+                    <div class="nav-label">Teaching</div>
+                    @NavLink("My Courses", "bi-grid-1x2", "Dashboard", "Teacher", action == "Dashboard")
+                }
+                else if (user.Role == "Student")
+                {
+                    <div class="nav-label">My Studies</div>
+                    @NavLink("Dashboard", "bi-grid-1x2", "Dashboard", "Student", true)
+                }
+
+                <div class="sidebar-user">
+                    <span class="avatar">@initial</span>
+                    <span class="who">@user.Username<small>@user.Role</small></span>
+                    @using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "m-0" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-logout" title="Log out" aria-label="Log out"><i class="bi bi-box-arrow-right"></i></button>
+                    }
+                </div>
+            </aside>
+        }
+
+        <main class="main">
+            @if (user != null)
+            {
+                <div class="topbar-mobile">
+                    <span class="fw-bold"><i class="bi bi-mortarboard-fill text-primary"></i> SPMS</span>
+                    <button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            }
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="flash flash-success"><i class="bi bi-check-circle-fill"></i> @TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="flash flash-error"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]</div>
+            }
+
+            @RenderBody()
+
+            <footer class="app-foot">&copy; @DateTime.Now.Year Student Performance Management System &middot; Built by Emon Mahmud</footer>
+        </main>
     </div>
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
+    <script>
+        // Ask before any delete / remove form is submitted
+        document.addEventListener('submit', function (e) {
+            var msg = e.target.getAttribute('data-confirm');
+            if (msg && !window.confirm(msg)) e.preventDefault();
+        });
+    </script>
     @RenderSection("scripts", required: false)
 </body>
 </html>

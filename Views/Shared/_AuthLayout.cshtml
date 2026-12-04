@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - SPMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    @Styles.Render("~/Content/css")
+</head>
+<body>
+    <div class="auth-wrap">
+        <section class="auth-side">
+            <a class="brand p-0" href="@Url.Action("Index", "Home")">
+                <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                <span>SPMS<small>Performance Management</small></span>
+            </a>
+
+            <div class="my-5">
+                <h1>Track every student's progress in one place.</h1>
+                <p>Admins organise courses, teachers enter marks, and students see their grades the moment they are published.</p>
+
+                <ul class="auth-points">
+                    <li><i class="bi bi-check2-circle"></i> Weighted results: Mid 25%, Final 50%, CT 10%, Assignment 10%, Attendance 5%</li>
+                    <li><i class="bi bi-check2-circle"></i> Automatic grades with early at-risk warnings</li>
+                    <li><i class="bi bi-check2-circle"></i> Separate, secure dashboards for each role</li>
+                </ul>
+            </div>
+
+            <small style="color:#8e9bc0">&copy; @DateTime.Now.Year SPMS &middot; Built by Emon Mahmud</small>
+        </section>
+
+        <section class="auth-form">
+            <div class="auth-card">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="flash flash-error"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]</div>
+                }
+                @RenderBody()
+            </div>
+        </section>
+    </div>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

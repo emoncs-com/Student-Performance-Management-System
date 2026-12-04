@@ -8,6 +8,9 @@ A web-based academic performance management platform built to simplify student e
 
 **http://spms-emon.runasp.net** — log in with `admin`, `teacher1` or `student1` (password `123`).
 
+> The free hosting plan serves the demo over HTTP for now. If your browser shows a
+> "doesn't support a secure connection" warning, click **Continue to site**.
+
 ---
 
 ## 📌 Project Overview

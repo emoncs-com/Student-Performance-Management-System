@@ -1,65 +1,54 @@
-﻿@model List<StudentPerformanceManagementSystem.Models.Section>
-
+@model List<StudentPerformanceManagementSystem.Models.CourseInfo>
 @{
     ViewBag.Title = "Sections";
 }
 
+<div class="page-head">
+    <div>
+        <h1>Sections</h1>
+        <p>A subject can run in several sections, each with its own teacher.</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Create")"><i class="bi bi-plus-lg"></i> Add section</a>
+</div>
 
-<h2>Sections</h2>
-
-
-<a href="/Section/Create">
-    Add New Section
-</a>
-
-
-<br />
-<br />
-
-
-<table border="1">
-
-    <tr>
-
-        <th>
-            Section Name
-        </th>
-
-        <th>
-            Subject Id
-        </th>
-
-        <th>
-            Action
-        </th>
-
-    </tr>
-
-
-    @foreach (var item in Model)
+<div class="card-x p-0">
+    @if (!Model.Any())
     {
-        <tr>
-
-            <td>
-                @item.SectionName
-            </td>
-
-
-            <td>
-                @item.SubjectId
-            </td>
-
-
-            <td>
-
-                <a href="/Section/Delete/@item.SectionId">
-                    Delete
-                </a>
-
-            </td>
-
-        </tr>
+        <div class="empty"><i class="bi bi-collection"></i>No sections yet.</div>
     }
-
-
-</table>
+    else
+    {
+        <div class="table-wrap border-0">
+            <table class="table-x">
+                <thead><tr><th>Subject</th><th>Section</th><th>Teacher</th><th>Students</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td><div class="cell-title">@c.SubjectCode</div><div class="cell-sub">@c.SubjectName</div></td>
+                            <td><span class="pill pill-gray">Section @c.SectionName</span></td>
+                            <td>
+                                @if (c.TeacherId == 0)
+                                {
+                                    <a class="pill pill-amber text-decoration-none" href="@Url.Action("Create", "CourseAssignment", new { sectionId = c.SectionId })">Assign teacher</a>
+                                }
+                                else
+                                {
+                                    @c.TeacherName
+                                }
+                            </td>
+                            <td>@c.StudentCount</td>
+                            <td class="text-end">
+                                @using (Html.BeginForm("Delete", "Section", new { id = c.SectionId }, FormMethod.Post, new { data_confirm = "Delete section " + c.SectionName + " of " + c.SubjectCode + "?" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-ghost-danger btn-sm" type="submit"><i class="bi bi-trash"></i> Delete</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

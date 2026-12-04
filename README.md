@@ -20,95 +20,54 @@ The goal of this project is to improve academic management through organized dat
 
 ## 🔐 Authentication & Role Management
 
-* User login system
-* Session-based authentication
-* Salted, hashed password storage (PBKDF2)
-* Role-based access control
+* Login with salted, hashed passwords (PBKDF2-SHA256)
+* Session-based authentication with role-based access control on every page
+* Anti-forgery protection on every form
+* Supported roles: 👨‍💼 Admin · 👨‍🏫 Teacher · 👨‍🎓 Student
 
-Supported roles:
+## 👨‍💼 Admin Module
 
-* 👨‍💼 Admin
-* 👨‍🏫 Teacher
-* 👨‍🎓 Student
-
----
-
-# 👨‍💼 Admin Module
-
-Admin controls the overall academic structure.
-
-Current features:
-
-✅ Dashboard
-✅ Student management
-✅ Teacher management
+✅ Dashboard with totals, at-risk count, section progress and grade distribution
+✅ Student management (creates the student's login too)
+✅ Teacher management (creates the teacher's login too)
 ✅ Subject management
-✅ Section management
-✅ Teacher-course assignment
+✅ Section management (one subject, many sections)
+✅ Teacher-to-section assignment
+✅ Student enrollment (a student takes a subject in one section only)
+
+## 👨‍🏫 Teacher Module
+
+✅ "My Courses" dashboard with progress per section
+✅ Marks entry sheet for every enrolled student
+✅ Live total and grade preview while typing
+✅ Students are notified automatically when marks change
+
+## 👨‍🎓 Student Module
+
+✅ Personal dashboard with every enrolled course
+✅ Marks, weighted total, grade and pass/fail per course
+✅ Performance chart with the pass line
+✅ At-risk warning when below 40%
+✅ Target calculator: "score X in the final to get an A+"
+✅ Notifications
 
 ---
 
-# 📚 Subject Management
+# 📐 Result Calculation
 
-Admin can create and manage subjects.
+Each component is entered as a score out of 100 and weighted:
 
-Example:
+| Assessment | Weight |
+| ---------- | ------ |
+| Mid Term   | 25%    |
+| Final Exam | 50%    |
+| Class Test | 10%    |
+| Assignment | 10%    |
+| Attendance | 5%     |
 
-```
-Course Code: CSE101
-Course Name: Programming Fundamental
-```
-
----
-
-# 🏫 Section Management
-
-The system supports multiple sections under the same subject.
-
-Example:
-
-```
-Programming Fundamental
-
-Section A
-Section B
-Section C
-```
-
----
-
-# 👨‍🏫 Course Assignment System
-
-The system supports flexible course allocation.
-
-Relationship:
-
-```
-Subject
-   |
-   ↓
-Section
-   |
-   ↓
-Teacher
-```
-
-Example:
-
-```
-CSE101 Programming Fundamental
-
-Section A
-     |
-     ↓
-Mr. Karim
-```
-
-Supported scenarios:
-
-* One subject can have multiple sections
-* One teacher can handle multiple sections
-* Different teachers can teach different sections of the same subject
+| Grade | A+  | A   | A-  | B+  | B   | B-  | C+  | C   | D   | F    |
+| ----- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---- |
+| Total | 80+ | 75+ | 70+ | 65+ | 60+ | 55+ | 50+ | 45+ | 40+ | < 40 |
 
 ---
 
@@ -127,65 +86,79 @@ Supported scenarios:
    git clone https://github.com/emoncs-com/Student-Performance-Management-System.git
    ```
 
-2. Open `StudentPerformanceManagementSystem.csproj` in Visual Studio
+2. Open `StudentPerformanceManagementSystem.sln` in Visual Studio
 3. Restore NuGet packages (right-click the solution → **Restore NuGet Packages**)
 4. Press **F5** to run with IIS Express
-5. Log in from the `/Account/Login` page
+
+On first start the app copies the demo data from `App_Data/Seed` into `App_Data`.
+Delete a file in `App_Data` (not in `Seed`) to reset it to the demo data.
 
 ### Demo accounts
 
-| Role    | Username   | Password |
-| ------- | ---------- | -------- |
-| Admin   | `admin`    | `123`    |
-| Teacher | `teacher1` | `123`    |
-| Student | `student1` | `123`    |
+| Role    | Username                   | Password |
+| ------- | -------------------------- | -------- |
+| Admin   | `admin`                    | `123`    |
+| Teacher | `teacher1`, `teacher2`     | `123`    |
+| Student | `student1` … `student6`    | `123`    |
 
-> Demo passwords are for local testing only.
+> Demo passwords are for testing only. Change or remove these accounts before real use.
 
 ---
 
-# 🔒 Security
+# 🌐 Deploy (free hosting on MonsterASP.NET)
 
-* Passwords are stored as salted **PBKDF2-SHA256** hashes (100,000 iterations), never as plain text
-* Old plain-text passwords are upgraded to a hash automatically on the next successful login
-* Role-based access keeps each user inside their own module
+GitHub Pages can only host static HTML, so this ASP.NET MVC app needs a Windows/IIS host.
+[MonsterASP.NET](https://www.monsterasp.net/) has a free plan that runs .NET Framework 4.x.
+
+1. **Create the site** – sign up at MonsterASP.NET, then create a website. You get a free `*.runasp.net` address.
+2. **Get FTP details** – in the Control Panel open your website → **Deploy** → **FTP / SFTP access**. Note the server, username and password.
+3. **Add GitHub secrets** – in this repository go to **Settings → Secrets and variables → Actions** and add:
+   * `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
+   * `FTP_DIR` (optional, defaults to `/wwwroot/`)
+4. **Deploy** – push to `main` (or run the **Build and deploy** workflow from the **Actions** tab).
+   The workflow builds the site on Windows and uploads it to `/wwwroot`.
+
+**No secrets?** The workflow still builds the site. Download the **SPMS-site** artifact from the run,
+unzip it and upload its contents to `/wwwroot` with FileZilla or the Control Panel file manager.
+Visual Studio users can also use **Publish → Web Deploy** with the details from the Deploy page.
+
+> Live data is stored in `App_Data/*.json` on the server. Deployments never overwrite these files,
+> so users, marks and enrollments survive every update.
 
 ---
 
 # 🛠️ Technology Stack
 
-| Technology        | Usage                   |
-| ----------------- | ----------------------- |
-| ASP.NET MVC       | Web Framework           |
-| C#                | Backend Development     |
-| Razor View Engine | Frontend Rendering      |
-| HTML5             | Structure               |
-| CSS3              | Styling                 |
-| JSON              | Data Storage            |
-| Visual Studio     | Development Environment |
+| Technology        | Usage                         |
+| ----------------- | ----------------------------- |
+| ASP.NET MVC 5     | Web framework                 |
+| C# / .NET 4.8     | Backend                       |
+| Razor             | Server-side views             |
+| Bootstrap 5       | Layout and components         |
+| Chart.js          | Student performance chart     |
+| JSON files        | Data storage (`App_Data`)     |
+| GitHub Actions    | Build and deployment          |
 
 ---
 
 # 🏗️ Project Architecture
 
 ```
-Student Performance Management System
-
-        Login
-          |
-          ↓
- Account Controller
-          |
- ---------------------
- |          |          |
-Admin    Teacher    Student
- |
- ↓
-Management Modules
- |
- ----------------
- |      |       |
-Subject Section Assignment
+                 Login (AccountController)
+                          |
+        ------------------------------------------
+        |                    |                   |
+      Admin               Teacher             Student
+        |                    |                   |
+ Students, Teachers,     My Courses,         Results, Chart,
+ Subjects, Sections,     Marks Entry         Notifications
+ Assignments, Enrollment
+        \____________________|___________________/
+                             |
+                AcademicService (joins data,
+                calculates results & grades)
+                             |
+                  JsonHelper  ->  App_Data/*.json
 ```
 
 ---
@@ -194,126 +167,24 @@ Subject Section Assignment
 
 ```
 StudentPerformanceManagementSystem
-
-│
-├── Controllers
-│
-├── Models
-│
-├── Views
-│
-├── Helpers
-│
-├── Data
-│
-├── Content
-│
-└── App_Start
+├── App_Data
+│   └── Seed            demo data copied on first start
+├── App_Start           routes, bundles, filters
+├── Content             Bootstrap + Site.css theme
+├── Controllers         Admin, Teacher, Student, Manage*, Enrollment, ...
+├── Helpers             JsonHelper, AcademicService, RoleAuthorize, PasswordHelper, ...
+├── Models              entities + view models + GradeCalculator
+├── Views               Razor views per controller
+└── .github/workflows   build-and-deploy.yml
 ```
 
 ---
 
-# 🗄️ Data Management
+# 📈 Ideas for later
 
-Currently the project uses JSON-based data storage.
-
-Data files:
-
-```
-Data
-
-├── users.json
-├── students.json
-├── teachers.json
-├── subjects.json
-├── sections.json
-├── courseassignments.json
-├── marks.json
-└── notifications.json
-```
-
----
-
-# 📈 Planned Features
-
-## Student Enrollment System
-
-Upcoming:
-
-* Assign students to sections
-* Manage student-course relationship
-* Prevent duplicate subject enrollment
-
-## Teacher Dashboard
-
-Upcoming:
-
-* View assigned courses
-* View enrolled students
-* Enter assessment marks
-* Publish results
-
-## Result Calculation
-
-Assessment weighting:
-
-| Assessment | Percentage |
-| ---------- | ---------- |
-| Mid Term   | 25%        |
-| Class Test | 10%        |
-| Assignment | 10%        |
-| Attendance | 5%         |
-| Final Exam | 50%        |
-
-## Student Dashboard
-
-Upcoming:
-
-* View marks
-* View results
-* Performance graph
-* Academic notifications
-
-## Performance Analytics
-
-Upcoming:
-
-* Progress visualization
-* At-risk student detection
-* Study target calculator
-
----
-
-# 📊 Development Progress
-
-Current Status:
-
-```
-Foundation Development
-
-███████████████░░░░░ 70%
-
-Overall System
-
-████████░░░░░░░░░░░░ 40%
-```
-
-Completed:
-
-✅ Authentication
-✅ Role-based access
-✅ Admin Dashboard
-✅ Subject Management
-✅ Section Management
-✅ Course Assignment
-
----
-
-# 🎯 Project Vision
-
-The vision of SPMS is to create a complete academic performance ecosystem where administrators, teachers, and students can interact through a single platform.
-
-The system aims to make academic monitoring easier, more efficient, and data-driven.
+* Move from JSON files to SQL Server (the free plan includes a database)
+* Export results to PDF / Excel
+* Password change and reset
 
 ---
 

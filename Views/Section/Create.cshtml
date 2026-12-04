@@ -1,53 +1,41 @@
-﻿@model StudentPerformanceManagementSystem.Models.Section
-
-
-<h2>Add Section</h2>
-
-
-@using (Html.BeginForm())
-{
-
-    <div>
-
-        <label>
-            Section Name
-        </label>
-
-        <br />
-
-        @Html.TextBoxFor(x => x.SectionName)
-
-    </div>
-
-
-    <br />
-
-
-    <div>
-
-        <label>
-            Subject
-        </label>
-
-        <br />
-
-
-        @Html.DropDownListFor(
-        x => x.SubjectId,
-        new SelectList(ViewBag.Subjects, "SubjectId", "SubjectName"),
-        "Select Subject"
-        )
-
-
-    </div>
-
-
-    <br />
-
-
-    <button type="submit">
-        Save
-    </button>
-
-
+@model StudentPerformanceManagementSystem.Models.Section
+@{
+    ViewBag.Title = "Add Section";
+    var subjects = (List<SelectListItem>)ViewBag.Subjects;
 }
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@Url.Action("Index")">Sections</a> / Add</div>
+        <h1>Add section</h1>
+    </div>
+</div>
+
+<div class="card-x form-narrow">
+    @if (!subjects.Any())
+    {
+        <div class="flash flash-info mb-0"><i class="bi bi-info-circle"></i> Add a subject first. <a class="ms-1" href="@Url.Action("Create", "Subject")">Add subject</a></div>
+    }
+    else
+    {
+        using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                @Html.LabelFor(x => x.SubjectId, new { @class = "form-label" })
+                @Html.DropDownListFor(x => x.SubjectId, subjects, "Select subject", new { @class = "form-select" })
+                @Html.ValidationMessageFor(x => x.SubjectId)
+            </div>
+
+            <div class="mb-4">
+                @Html.LabelFor(x => x.SectionName, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.SectionName, new { @class = "form-control", placeholder = "e.g. A" })
+                @Html.ValidationMessageFor(x => x.SectionName)
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save section</button>
+            <a class="btn btn-link text-secondary" href="@Url.Action("Index")">Cancel</a>
+        }
+    }
+</div>

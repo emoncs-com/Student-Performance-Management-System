@@ -1,0 +1,22 @@
+[
+  {
+    "SectionId": 1,
+    "SectionName": "A",
+    "SubjectId": 1
+  },
+  {
+    "SectionId": 2,
+    "SectionName": "B",
+    "SubjectId": 1
+  },
+  {
+    "SectionId": 3,
+    "SectionName": "A",
+    "SubjectId": 2
+  },
+  {
+    "SectionId": 4,
+    "SectionName": "A",
+    "SubjectId": 3
+  }
+]

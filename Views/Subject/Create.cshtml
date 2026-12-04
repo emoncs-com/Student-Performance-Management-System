@@ -1,46 +1,33 @@
-﻿@model StudentPerformanceManagementSystem.Models.Subject
-
-
-<h2>Add Subject</h2>
-
-
-@using (Html.BeginForm())
-{
-
-    <div>
-
-        <label>
-            Subject Code
-        </label>
-
-        <br />
-
-        @Html.TextBoxFor(x => x.SubjectCode)
-
-    </div>
-
-
-    <br />
-
-
-    <div>
-
-        <label>
-            Subject Name
-        </label>
-
-        <br />
-
-        @Html.TextBoxFor(x => x.SubjectName)
-
-    </div>
-
-
-    <br />
-
-
-    <button type="submit">
-        Save
-    </button>
-
+@model StudentPerformanceManagementSystem.Models.Subject
+@{
+    ViewBag.Title = "Add Subject";
 }
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@Url.Action("Index")">Subjects</a> / Add</div>
+        <h1>Add subject</h1>
+    </div>
+</div>
+
+<div class="card-x form-narrow">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            @Html.LabelFor(x => x.SubjectCode, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.SubjectCode, new { @class = "form-control", placeholder = "e.g. CSE101" })
+            @Html.ValidationMessageFor(x => x.SubjectCode)
+        </div>
+
+        <div class="mb-4">
+            @Html.LabelFor(x => x.SubjectName, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.SubjectName, new { @class = "form-control", placeholder = "e.g. Programming Fundamental" })
+            @Html.ValidationMessageFor(x => x.SubjectName)
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save subject</button>
+        <a class="btn btn-link text-secondary" href="@Url.Action("Index")">Cancel</a>
+    }
+</div>

@@ -1,0 +1,72 @@
+@model List<StudentPerformanceManagementSystem.Models.EnrollmentRow>
+@{
+    ViewBag.Title = "Enrollments";
+    var students = (List<SelectListItem>)ViewBag.Students;
+    var sections = (List<SelectListItem>)ViewBag.Sections;
+}
+
+<div class="page-head">
+    <div>
+        <h1>Enrollments</h1>
+        <p>Put students into course sections. A student can take a subject in one section only.</p>
+    </div>
+</div>
+
+<div class="card-x mb-4">
+    <h2>Enroll a student</h2>
+    <div class="sub">The student gets a notification about the new course.</div>
+
+    @if (!students.Any() || !sections.Any())
+    {
+        <div class="flash flash-info mb-0"><i class="bi bi-info-circle"></i> You need at least one student and one section first.</div>
+    }
+    else
+    {
+        using (Html.BeginForm("Create", "Enrollment", FormMethod.Post, new { @class = "row g-3 align-items-end" }))
+        {
+            @Html.AntiForgeryToken()
+            <div class="col-md-4">
+                <label class="form-label" for="studentId">Student</label>
+                @Html.DropDownList("studentId", students, "Select student", new { @class = "form-select", required = "required" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="sectionId">Course section</label>
+                @Html.DropDownList("sectionId", sections, "Select section", new { @class = "form-select", required = "required" })
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Enroll</button>
+            </div>
+        }
+    }
+</div>
+
+<div class="card-x p-0">
+    @if (!Model.Any())
+    {
+        <div class="empty"><i class="bi bi-person-plus"></i>No enrollments yet.</div>
+    }
+    else
+    {
+        <div class="table-wrap border-0">
+            <table class="table-x">
+                <thead><tr><th>Student</th><th>Course</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td class="cell-title">@r.StudentName</td>
+                            <td>@r.CourseTitle</td>
+                            <td class="text-end">
+                                @using (Html.BeginForm("Delete", "Enrollment", new { id = r.Id }, FormMethod.Post, new { data_confirm = "Remove " + r.StudentName + " from this course? Their marks for it will be deleted." }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-ghost-danger btn-sm" type="submit"><i class="bi bi-x-lg"></i> Remove</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

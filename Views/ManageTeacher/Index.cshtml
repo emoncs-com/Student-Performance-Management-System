@@ -1,0 +1,52 @@
+@model List<StudentPerformanceManagementSystem.Models.Teacher>
+@{
+    ViewBag.Title = "Teachers";
+    var sectionCounts = (Dictionary<int, int>)ViewBag.SectionCounts;
+    var usernames = (Dictionary<int, string>)ViewBag.Usernames;
+}
+
+<div class="page-head">
+    <div>
+        <h1>Teachers</h1>
+        <p>@Model.Count teacher(s) registered.</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Create")"><i class="bi bi-person-add"></i> Add teacher</a>
+</div>
+
+<div class="card-x p-0">
+    @if (!Model.Any())
+    {
+        <div class="empty"><i class="bi bi-person-badge"></i>No teachers yet.</div>
+    }
+    else
+    {
+        <div class="table-wrap border-0">
+            <table class="table-x">
+                <thead><tr><th>Teacher</th><th>Department</th><th>Username</th><th>Sections</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="avatar" style="background:var(--spms-teal-soft);color:var(--spms-teal)">@t.TeacherName.Substring(0, 1).ToUpper()</span>
+                                    <div><div class="cell-title">@t.TeacherName</div><div class="cell-sub">@t.TeacherEmail</div></div>
+                                </div>
+                            </td>
+                            <td>@t.Department</td>
+                            <td><code>@usernames[t.TeacherId]</code></td>
+                            <td><span class="pill pill-teal">@sectionCounts[t.TeacherId]</span></td>
+                            <td class="text-end">
+                                @using (Html.BeginForm("Delete", "ManageTeacher", new { id = t.TeacherId }, FormMethod.Post, new { data_confirm = "Remove " + t.TeacherName + "? Their sections will become unassigned." }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-ghost-danger btn-sm" type="submit"><i class="bi bi-trash"></i> Remove</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

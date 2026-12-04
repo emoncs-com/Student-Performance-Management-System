@@ -1,0 +1,44 @@
+[
+  {
+    "StudentId": 1,
+    "StudentName": "Rahim",
+    "StudentEmail": "rahim@example.com",
+    "Department": "CSE",
+    "Semester": "Fall 2026"
+  },
+  {
+    "StudentId": 2,
+    "StudentName": "Sadia Islam",
+    "StudentEmail": "sadia@example.com",
+    "Department": "CSE",
+    "Semester": "Fall 2026"
+  },
+  {
+    "StudentId": 3,
+    "StudentName": "Tanvir Ahmed",
+    "StudentEmail": "tanvir@example.com",
+    "Department": "CSE",
+    "Semester": "Fall 2026"
+  },
+  {
+    "StudentId": 4,
+    "StudentName": "Nabila Rahman",
+    "StudentEmail": "nabila@example.com",
+    "Department": "CSE",
+    "Semester": "Fall 2026"
+  },
+  {
+    "StudentId": 5,
+    "StudentName": "Arif Hossain",
+    "StudentEmail": "arif@example.com",
+    "Department": "CSE",
+    "Semester": "Fall 2026"
+  },
+  {
+    "StudentId": 6,
+    "StudentName": "Farhana Akter",
+    "StudentEmail": "farhana@example.com",
+    "Department": "CSE",
+    "Semester": "Fall 2026"
+  }
+]

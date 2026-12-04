@@ -1,0 +1,81 @@
+name: Build and deploy
+
+# Builds the site on Windows (real .NET Framework 4.8 + MVC 5, views included)
+# and publishes a ready-to-upload folder as an artifact.
+# If FTP secrets are set, it also uploads the site to the host (e.g. MonsterASP.NET).
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER    e.g. site12345.siteasp.net   (from your hosting control panel)
+#   FTP_USERNAME
+#   FTP_PASSWORD
+#   FTP_DIR       optional, folder on the server for the site (default: /wwwroot/)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore StudentPerformanceManagementSystem.sln
+
+      - name: Build and publish (Release)
+        run: >
+          msbuild StudentPerformanceManagementSystem.csproj
+          /p:Configuration=Release
+          /p:MvcBuildViews=true
+          /p:DeployOnBuild=true
+          /p:DeployDefaultTarget=WebPublish
+          /p:WebPublishMethod=FileSystem
+          /p:DeleteExistingFiles=true
+          /p:publishUrl="${{ runner.temp }}\publish"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SPMS-site
+          # Published outside the project folder so the view compiler doesn't trip on it
+          path: ${{ runner.temp }}/publish/
+
+  deploy:
+    needs: build
+    # Pull requests only build; deploys happen from main
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Skip when no hosting secrets are set
+        if: env.FTP_SERVER == ''
+        run: echo "FTP secrets not set - skipping deploy. Download the SPMS-site artifact and upload it manually."
+
+      - uses: actions/download-artifact@v4
+        if: env.FTP_SERVER != ''
+        with:
+          name: SPMS-site
+          path: site/
+
+      - name: Upload to host over FTP
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./site/
+          server-dir: ${{ secrets.FTP_DIR || '/wwwroot/' }}
+          # Never touch the live data files the app writes
+          exclude: |
+            **/.git*
+            **/.git*/**
+            App_Data/*.json
+            App_Data/*.tmp

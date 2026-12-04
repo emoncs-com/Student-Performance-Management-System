@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 
 namespace StudentPerformanceManagementSystem.Models
 {
+    [Serializable]
     public class User
     {
         public int UserId { get; set; }

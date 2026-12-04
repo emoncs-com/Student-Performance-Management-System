@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using StudentPerformanceManagementSystem.Helpers;
@@ -8,50 +9,51 @@ namespace StudentPerformanceManagementSystem.Controllers
 {
     public class AccountController : Controller
     {
-        // GET: Login
-        public ActionResult Login()
+        // GET: /Account/Login
+        public ActionResult Login(string returnUrl)
         {
-            return View();
+            var current = SessionHelper.CurrentUser;
+            if (current != null)
+                return RedirectToAction("Dashboard", current.Role);
+
+            ViewBag.ReturnUrl = returnUrl;
+            return View(new LoginViewModel());
         }
 
-        // POST: Login
+        // POST: /Account/Login
         [HttpPost]
-        public ActionResult Login(LoginViewModel model)
+        [ValidateAntiForgeryToken]
+        public ActionResult Login(LoginViewModel model, string returnUrl)
         {
+            ViewBag.ReturnUrl = returnUrl;
+
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Read users from JSON
-            var users = JsonHelper.ReadJson<User>("users.json");
+            var users = JsonHelper.ReadJson<User>(AcademicService.UsersFile);
 
             // Find user by username, then verify the hashed password
-            var user = users.FirstOrDefault(x => x.Username == model.Username);
+            var user = users.FirstOrDefault(x =>
+                string.Equals(x.Username, model.Username.Trim(), StringComparison.OrdinalIgnoreCase));
 
             if (user == null || !CheckPassword(user, model.Password, users))
             {
-                ViewBag.Error = "Invalid Username or Password";
+                ViewBag.Error = "Invalid username or password.";
                 return View(model);
             }
 
-            // Save user in session
-            SessionHelper.SetSession("CurrentUser", user);
-
-            // Redirect based on role
-            switch (user.Role)
+            if (user.Role != "Admin" && user.Role != "Teacher" && user.Role != "Student")
             {
-                case "Admin":
-                    return RedirectToAction("Dashboard", "Admin");
-
-                case "Teacher":
-                    return RedirectToAction("Dashboard", "Teacher");
-
-                case "Student":
-                    return RedirectToAction("Dashboard", "Student");
-
-                default:
-                    ViewBag.Error = "Invalid User Role";
-                    return View(model);
+                ViewBag.Error = "This account has an unknown role.";
+                return View(model);
             }
+
+            SessionHelper.SignIn(user);
+
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return Redirect(returnUrl);
+
+            return RedirectToAction("Dashboard", user.Role);
         }
 
         // Verifies a password. Old plain-text passwords still work once,
@@ -65,11 +67,13 @@ namespace StudentPerformanceManagementSystem.Controllers
                 return false;
 
             user.Password = PasswordHelper.HashPassword(password);
-            JsonHelper.WriteJson("users.json", users);
+            JsonHelper.WriteJson(AcademicService.UsersFile, users);
             return true;
         }
 
-        // Logout
+        // POST: /Account/Logout
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Logout()
         {
             SessionHelper.ClearSession();

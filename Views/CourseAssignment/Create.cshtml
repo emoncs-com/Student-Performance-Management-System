@@ -1,94 +1,43 @@
-﻿@model StudentPerformanceManagementSystem.Models.CourseAssignment
-
-
-<h2>Create Course Assignment</h2>
-
-
-@using (Html.BeginForm())
-{
-
-
-    <div>
-
-        <label>
-            Subject
-        </label>
-
-        <br />
-
-
-        @Html.DropDownListFor(
-        x => x.SubjectId,
-        new SelectList(
-        ViewBag.Subjects,
-        "SubjectId",
-        "SubjectName"
-        ),
-        "Select Subject"
-        )
-
-
-    </div>
-
-
-    <br />
-
-
-    <div>
-
-        <label>
-            Section
-        </label>
-
-        <br />
-
-
-        @Html.DropDownListFor(
-        x => x.SectionId,
-        new SelectList(
-        ViewBag.Sections,
-        "SectionId",
-        "SectionName"
-        ),
-        "Select Section"
-        )
-
-
-    </div>
-
-
-    <br />
-
-
-    <div>
-
-        <label>
-            Teacher
-        </label>
-
-        <br />
-
-
-        @Html.DropDownListFor(
-        x => x.TeacherId,
-        new SelectList(
-        ViewBag.Teachers,
-        "TeacherId",
-        "TeacherName"
-        ),
-        "Select Teacher"
-        )
-
-
-    </div>
-
-
-    <br />
-
-
-    <button type="submit">
-        Save Assignment
-    </button>
-
-
+@model StudentPerformanceManagementSystem.Models.CourseAssignment
+@{
+    ViewBag.Title = "Assign Teacher";
+    var sections = (List<SelectListItem>)ViewBag.Sections;
+    var teachers = (List<SelectListItem>)ViewBag.Teachers;
 }
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@Url.Action("Index")">Assign teachers</a> / New</div>
+        <h1>Assign a teacher</h1>
+        <p>If the section already has a teacher, they will be replaced.</p>
+    </div>
+</div>
+
+<div class="card-x form-narrow">
+    @if (!sections.Any() || !teachers.Any())
+    {
+        <div class="flash flash-info mb-0"><i class="bi bi-info-circle"></i> You need at least one section and one teacher first.</div>
+    }
+    else
+    {
+        using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                @Html.LabelFor(x => x.SectionId, new { @class = "form-label" })
+                @Html.DropDownListFor(x => x.SectionId, sections, "Select section", new { @class = "form-select" })
+                @Html.ValidationMessageFor(x => x.SectionId)
+            </div>
+
+            <div class="mb-4">
+                @Html.LabelFor(x => x.TeacherId, new { @class = "form-label" })
+                @Html.DropDownListFor(x => x.TeacherId, teachers, "Select teacher", new { @class = "form-select" })
+                @Html.ValidationMessageFor(x => x.TeacherId)
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save assignment</button>
+            <a class="btn btn-link text-secondary" href="@Url.Action("Index")">Cancel</a>
+        }
+    }
+</div>

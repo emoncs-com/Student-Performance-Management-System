@@ -1,0 +1,62 @@
+[
+  {
+    "Id": 1,
+    "StudentId": 1,
+    "SectionId": 1
+  },
+  {
+    "Id": 2,
+    "StudentId": 1,
+    "SectionId": 3
+  },
+  {
+    "Id": 3,
+    "StudentId": 1,
+    "SectionId": 4
+  },
+  {
+    "Id": 4,
+    "StudentId": 2,
+    "SectionId": 1
+  },
+  {
+    "Id": 5,
+    "StudentId": 2,
+    "SectionId": 3
+  },
+  {
+    "Id": 6,
+    "StudentId": 3,
+    "SectionId": 1
+  },
+  {
+    "Id": 7,
+    "StudentId": 3,
+    "SectionId": 4
+  },
+  {
+    "Id": 8,
+    "StudentId": 4,
+    "SectionId": 2
+  },
+  {
+    "Id": 9,
+    "StudentId": 4,
+    "SectionId": 3
+  },
+  {
+    "Id": 10,
+    "StudentId": 5,
+    "SectionId": 2
+  },
+  {
+    "Id": 11,
+    "StudentId": 5,
+    "SectionId": 4
+  },
+  {
+    "Id": 12,
+    "StudentId": 6,
+    "SectionId": 2
+  }
+]

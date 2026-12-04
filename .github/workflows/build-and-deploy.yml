@@ -38,12 +38,13 @@ jobs:
           /p:DeployDefaultTarget=WebPublish
           /p:WebPublishMethod=FileSystem
           /p:DeleteExistingFiles=true
-          /p:publishUrl="${{ github.workspace }}\publish"
+          /p:publishUrl="${{ runner.temp }}\publish"
 
       - uses: actions/upload-artifact@v4
         with:
           name: SPMS-site
-          path: publish/
+          # Published outside the project folder so the view compiler doesn't trip on it
+          path: ${{ runner.temp }}/publish/
 
   deploy:
     needs: build
